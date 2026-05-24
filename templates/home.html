@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container{
+            background: white;
+            padding: 30px;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input{
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover{
+            background-color: darkblue;
+        }
+
+        .result{
+            margin-top: 20px;
+            text-align: center;
+            font-size: 20px;
+            color: green;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>House Price Prediction</h2>
+
+        <form action="/predictdata" method="POST">
+
+            <input type="text" name="MedInc" placeholder="Median Income" required>
+
+            <input type="text" name="HouseAge" placeholder="House Age" required>
+
+            <input type="text" name="AveRooms" placeholder="Average Rooms" required>
+
+            <input type="text" name="AveBedrms" placeholder="Average Bedrooms" required>
+
+            <input type="text" name="Population" placeholder="Population" required>
+
+            <input type="text" name="AveOccup" placeholder="Average Occupancy" required>
+
+            <input type="text" name="Latitude" placeholder="Latitude" required>
+
+            <input type="text" name="Longitude" placeholder="Longitude" required>
+
+            <button type="submit">Predict</button>
+
+        </form>
+
+        <div class="result">
+            <h3>Predicted Price : {{ price }}</h3>
+        </div>
+
+    </div>
+
+</body>
+</html>
